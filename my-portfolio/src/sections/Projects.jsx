@@ -1,47 +1,38 @@
 
 import { motion } from "framer-motion";
-import { GitBranch, ExternalLink } from "lucide-react";
+import { ArrowUpRight, ExternalLink, } from "lucide-react";
+import "./Projects.css";
 
 const projects = [
   {
     title: "The Love Archive",
-    category: "Web Development",
+    category: "Personal Website",
     description:
-      "A cinematic multi-page digital experience featuring memories, letters, timelines and interactive galleries.",
-    image: "/images/love-archive.png",
-    technologies: ["React", "CSS", "JavaScript", "Framer Motion"],
+      "A cinematic multi-page digital archive designed around memories, appreciation and storytelling.",
+    image: "/images/love.jpeg",
+    live: "https://our-love-story-sandy.vercel.app/",
     github: "",
-    demo: "",
+    technologies: ["React", "CSS", "Framer Motion"],
   },
   {
     title: "The J's Family",
-    category: "Web Development",
+    category: "Family Portfolio",
     description:
-      "An elegant family portfolio website with dedicated profile pages and a modern responsive design.",
-    image: "/images/family-portfolio.png",
+      "An elegant family website featuring individual profile pages and a modern luxury design.",
+    image: "/images/js.jpeg",
+    live: "https://the-j-s-inky.vercel.app",
+    github: "",
     technologies: ["React", "CSS", "JavaScript"],
-    github: "",
-    demo: "",
-  },
-  {
-    title: "Tajudeen Tutor",
-    category: "Educational Platform",
-    description:
-      "An online learning platform designed to support secondary school students through live and recorded science lessons.",
-    image: "/images/tajudeen-tutor.png",
-    technologies: ["React", "CSS", "JavaScript", "Node.js"],
-    github: "",
-    demo: "",
   },
   {
     title: "Personal Portfolio",
-    category: "Web Development",
+    category: "Portfolio Website",
     description:
-      "A futuristic personal portfolio showcasing my development skills, engineering background and creative projects.",
-    image: "/images/portfolio.png",
-    technologies: ["React", "Three.js", "Framer Motion", "CSS"],
+      "My futuristic portfolio showcasing my development skills, engineering background and projects.",
+    image: "/images/port.jpeg",
+    live: "YOUR_PORTFOLIO_URL",
     github: "",
-    demo: "",
+    technologies: ["React", "Three.js", "Framer Motion"],
   },
 ];
 
@@ -49,22 +40,17 @@ export default function Projects() {
   return (
     <section className="projects-section" id="projects">
       <div className="projects-container">
-
         <motion.div
           className="projects-heading"
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 35 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
           <span className="section-label">MY WORK</span>
-
-          <h2>
-            Featured <span>Projects</span>
-          </h2>
-
+          <h2>Featured <span>Projects</span></h2>
           <p>
-            A collection of projects where creativity,
-            technology and problem-solving come together.
+            A selection of projects where I combine creativity,
+            technology and problem-solving.
           </p>
         </motion.div>
 
@@ -73,26 +59,37 @@ export default function Projects() {
             <motion.article
               className="project-card"
               key={project.title}
-              initial={{ opacity: 0, y: 50 }}
+              initial={{ opacity: 0, y: 45 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.15 }}
-              whileHover={{ y: -10 }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
             >
               <div className="project-image">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                />
+                <img src={project.image} alt={project.title} />
 
+                <div className="project-overlay">
+                  {project.live !== "YOUR_LOVE_ARCHIVE_URL" &&
+                    project.live !== "YOUR_FAMILY_WEBSITE_URL" &&
+                    project.live !== "YOUR_TAJUDEEN_TUTOR_URL" &&
+                    project.live !== "YOUR_PORTFOLIO_URL" && (
+                      <a
+                        href={project.live}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Visit ${project.title}`}
+                      >
+                        <ExternalLink size={24} />
+                      </a>
+                    )}
+                </div>
+              </div>
+
+              <div className="project-details">
                 <span className="project-category">
                   {project.category}
                 </span>
-              </div>
 
-              <div className="project-content">
                 <h3>{project.title}</h3>
-
                 <p>{project.description}</p>
 
                 <div className="project-tech">
@@ -101,26 +98,24 @@ export default function Projects() {
                   ))}
                 </div>
 
-                <div className="project-links">
+                <div className="project-actions">
+                  {project.live.startsWith("https://") && (
+                    <a
+                      href={project.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Live Preview <ArrowUpRight size={17} />
+                    </a>
+                  )}
+
                   {project.github && (
                     <a
                       href={project.github}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                     >
-                      <GitBranch size={17} />
-                      GitHub
-                    </a>
-                  )}
-
-                  {project.demo && (
-                    <a
-                      href={project.demo}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      <ExternalLink size={17} />
-                      Live Demo
+                      <span>GH</span> Source Code
                     </a>
                   )}
                 </div>
@@ -128,16 +123,6 @@ export default function Projects() {
             </motion.article>
           ))}
         </div>
-
-        <motion.div
-          className="projects-footer"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-        >
-          <p>More ideas. More experiments. More innovation.</p>
-        </motion.div>
-
       </div>
     </section>
   );
