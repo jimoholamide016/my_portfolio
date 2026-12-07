@@ -78,7 +78,7 @@ export default function Footer() {
 
         <div className="footer-bottom">
           <p>
-            © {currentYear} Olamide Jimoh. All rights reserved.
+            © {currentYear} Tajudeen Olamide. All rights reserved.
           </p>
 
           <p>
